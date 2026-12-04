@@ -162,3 +162,47 @@ The AD DS deployment wizard can generate PowerShell commands that administrators
 Windows Server 2025 was installed and promoted to a domain controller for `ad.cyberlab.test`. The server's hostname successfully resolves through DNS.
 
 The environment provides the foundation for further Active Directory administration and troubleshooting exercises.
+
+
+### Troubleshooting — Domain Controller Discovery Failure (Error 1355)
+
+While preparing to join CLIENT01 to my Active Directory domain, I encountered an error when running:
+
+```powershell
+nltest /dsgetdc:ad.cyberlab.test
+```
+
+The command returned:
+
+```text
+Getting DC name failed: Status = 1355
+ERROR_NO_SUCH_DOMAIN
+```
+
+<img width="972" height="507" alt="Screenshot 2026-12-04 003821" src="https://github.com/user-attachments/assets/877d8843-abb6-4ebb-bcbb-4877f7add030" />
+
+I then tried to query the Active Directory DNS SRV record:
+
+```powershell
+Resolve-DnsName -Name "_ldap._tcp.dc._msdcs.ad.cyberlab.test" -Type SRV -Server 192.168.10.10
+```
+
+The request timed out.
+
+At first, I thought something might be wrong with my DNS or domain configuration. However, I realized that DC01 wasn't running in VirtualBox.
+
+After starting DC01 and allowing the server to boot, I repeated both commands.
+
+This time, the DNS query returned the domain controller's hostname, `dc01.ad.cyberlab.test`, and its IP address, `192.168.10.10`. The `nltest` command also completed successfully.
+
+<img width="976" height="508" alt="image" src="https://github.com/user-attachments/assets/0431894a-10bc-410e-9481-111584f9d862" />
+
+
+**What I learned**
+
+- Successful connectivity tests from an earlier session don't guarantee that a server is currently reachable.
+- Active Directory relies on DNS SRV records to help clients locate domain controllers.
+- Before troubleshooting complex network or authentication problems, check whether the required server and services are running.
+- Error 1355 doesn't necessarily mean the domain doesn't exist. It can also indicate that Windows cannot locate an available domain controller.
+
+This was a simple mistake, but it helped me understand the importance of verifying service availability before investigating configuration issues.
