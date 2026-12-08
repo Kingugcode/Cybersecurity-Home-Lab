@@ -36,7 +36,7 @@ The lab is built using Oracle VirtualBox on my personal computer.
 
 ## Project Documentation
 
-[Windows 11 domain join and trust troubleshooting] (01-Active-Directory/04-domain-join-and-troubleshooting.md)
+[Windows 11 domain join and trust troubleshooting](01-Active-Directory/04-domain-join-and-troubleshooting.md)
 
 ### 01 — Active Directory
 
