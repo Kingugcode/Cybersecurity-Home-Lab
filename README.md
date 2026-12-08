@@ -27,9 +27,9 @@ The lab is built using Oracle VirtualBox on my personal computer.
 - [x] Installed Active Directory Domain Services
 - [x] Promoted DC01 to a domain controller
 - [x] Verified hostname resolution using DNS
-- [ ] Complete domain controller health validation
-- [ ] Create organizational units, users, and security groups
-- [ ] Join a Windows client to the domain
+- [x] Complete domain controller health validation
+- [x] Create organizational units, users, and security groups
+- [x] Joined Windows 11 to the domain and verified workstation trust after troubleshooting
 - [ ] Configure Group Policy
 - [ ] Perform network and authentication troubleshooting
 - [ ] Integrate a SIEM and investigate security events
@@ -62,3 +62,6 @@ Static IPv4 configuration, DNS validation, network isolation, and troubleshootin
 Expand the environment with a Windows client VM, configure centralized identity management, and introduce security monitoring through a SIEM.
 
 This repository will be updated as I complete additional exercises and document troubleshooting findings.
+
+## Current Updates: 
+Test standard-user access, then configure and verify Group Policy
