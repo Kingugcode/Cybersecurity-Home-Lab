@@ -38,6 +38,7 @@ flowchart TB
 | [AD-04 — Domain join and troubleshooting](01-Active-Directory/04-domain-join-and-troubleshooting.md) | Domain discovery, trust and account provisioning | Completed |
 | [AD-05 — Group Policy management](01-Active-Directory/05-group-policy-management.md) | Workstation lock policy and policy verification | Initial exercise completed |
 | [NET-01 — Network baseline](02-Networking/01-network-baseline.md) | Static addressing, DNS, network isolation | Completed |
+| [AD-06 — Infrastructure health validation](01-Active-Directory/06-infrastructure-health-validation.md) | Service diagnostics, event-log investigation, domain password recovery and client validation | Completed |
 
 ## Progress and next steps
 
@@ -47,6 +48,7 @@ flowchart TB
 - [x] Deploy and join Windows 11 to the domain.
 - [x] Investigate domain discovery and secure channel failures.
 - [x] Configure an initial workstation Group Policy and verify application.
+- [x] Establish an infrastructure health baseline and validate domain password recovery.
 - [ ] Validate standard-user access and group permissions in more detail.
 - [ ] Simulate additional DNS, authentication and network faults.
 - [ ] Expand into DHCP, routing and network segmentation.
